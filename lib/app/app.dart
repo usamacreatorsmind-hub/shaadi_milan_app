@@ -94,7 +94,7 @@ class _AppState extends ConsumerState<App> with WidgetsBindingObserver {
         );
       },
       error: (_, __) {
-        ScreenshotProtectionService.instance.setBlocked(true, force: force);
+        ScreenshotProtectionService.instance.setBlocked(false, force: force);
       },
     );
   }

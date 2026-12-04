@@ -21,18 +21,19 @@ class ScreenshotProtectionService {
       ScreenshotProtectionService._();
 
   /// Whitelisted 10-digit mobile numbers allowed to take screenshots/recordings.
-  static const Set<String> _allowedPhones10 = {
-    '9988998899', // Male test account (OTP: 1234)
-    '8877887788', // Female test account (OTP: 4567)
-  };
+  // TEMPORARILY COMMENTED OUT FOR YOUTUBE RECORDING (ALLOWED FOR ALL USERS)
+  // static const Set<String> _allowedPhones10 = {
+  //   '9988998899', // Male test account (OTP: 1234)
+  //   '8877887788', // Female test account (OTP: 4567)
+  // };
 
   /// Whitelisted email addresses (lowercase) allowed to take screenshots/recordings.
-  static const Set<String> _allowedEmails = {
-    'karthik12@gmail.com', // Male email login
-    'sweety234@gmail.com', // Female email login
-    'test_male_9988998899@shaadimilan.com', // Male OTP fallback email
-    'test_female_8877887788@shaadimilan.com', // Female OTP fallback email
-  };
+  // static const Set<String> _allowedEmails = {
+  //   'karthik12@gmail.com', // Male email login
+  //   'sweety234@gmail.com', // Female email login
+  //   'test_male_9988998899@shaadimilan.com', // Male OTP fallback email
+  //   'test_female_8877887788@shaadimilan.com', // Female OTP fallback email
+  // };
 
   bool? _desiredBlocked;
   bool? _appliedBlocked;
@@ -49,6 +50,10 @@ class ScreenshotProtectionService {
   /// Returns `true` if the given [phone] or [email] belongs to a whitelisted
   /// account that is allowed to take screenshots and record the screen.
   static bool isAccountAllowedForCapture({String? phone, String? email}) {
+    // TEMPORARY: Allow all users for YouTube video recording
+    return true;
+
+    /*
     final normalizedEmail = (email ?? '').trim().toLowerCase();
     if (normalizedEmail.isNotEmpty &&
         _allowedEmails.contains(normalizedEmail)) {
@@ -67,6 +72,7 @@ class ScreenshotProtectionService {
     }
 
     return false;
+    */
   }
 
   /// Determines whether screenshot & screen recording should be blocked for
@@ -76,6 +82,10 @@ class ScreenshotProtectionService {
     Either<AgentEntity, UserEntity>? authEntity,
     User? firebaseUser,
   }) {
+    // TEMPORARY: Do not block for any session (allowed for all users)
+    return false;
+
+    /*
     if (authEntity == null) {
       // Signed out (or no resolved profile): block by default.
       return true;
@@ -98,6 +108,7 @@ class ScreenshotProtectionService {
         return !allowedByFirebase;
       },
     );
+    */
   }
 
   /// Syncs protection using the resolved auth entity from [authStateProvider].
@@ -116,6 +127,10 @@ class ScreenshotProtectionService {
   /// Syncs protection during app startup / auth loading using [FirebaseAuth.currentUser]
   /// if available; defaults to blocked otherwise.
   Future<void> syncWithCurrentFirebaseUser({bool force = false}) async {
+    // TEMPORARY: Always allow for all users for YouTube video recording
+    await setBlocked(false, force: force);
+
+    /*
     final firebaseUser = FirebaseAuth.instance.currentUser;
     if (firebaseUser == null) {
       await setBlocked(true, force: force);
@@ -127,11 +142,15 @@ class ScreenshotProtectionService {
       email: firebaseUser.email,
     );
     await setBlocked(!allowed, force: force);
+    */
   }
 
   /// Applies screenshot & screen-recording blocking state safely without race
   /// conditions between rapid auth or lifecycle updates.
   Future<void> setBlocked(bool shouldBlock, {bool force = false}) async {
+    // TEMPORARY: Force false so screenshots & screen recording are allowed for all users
+    shouldBlock = false;
+
     if (!_isSupportedPlatform) return;
 
     if (_desiredBlocked != shouldBlock) {

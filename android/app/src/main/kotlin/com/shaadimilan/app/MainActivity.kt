@@ -10,9 +10,10 @@ class MainActivity : FlutterActivity() {
         // Default to secure on cold start so screenshots & screen recordings are
         // blocked before Flutter initializes. Flutter's ScreenshotProtectionService
         // clears or keeps FLAG_SECURE dynamically based on the logged-in account.
-        window.setFlags(
-            WindowManager.LayoutParams.FLAG_SECURE,
-            WindowManager.LayoutParams.FLAG_SECURE
-        )
+        // TEMPORARILY COMMENTED OUT FOR YOUTUBE RECORDING (ALLOWED FOR ALL USERS)
+        // window.setFlags(
+        //     WindowManager.LayoutParams.FLAG_SECURE,
+        //     WindowManager.LayoutParams.FLAG_SECURE
+        // )
     }
 }
